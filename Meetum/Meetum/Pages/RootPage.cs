@@ -18,7 +18,8 @@ namespace Meetum.Views
 
         MenuPage CreateMenuPage()
         {
-            var page = new MenuPage { Icon = "settings.png" };
+					
+            var page = new MenuPage { Icon = "settings.png", Title="settings" };
             page.Menu.ItemSelected += (sender, e) => NavigateTo(e.Data as OptionItem);
 
             return page;
