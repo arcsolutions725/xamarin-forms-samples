@@ -18,13 +18,13 @@ namespace FormsGallery
             {
                 Source = new UrlWebViewSource
                 {
-                    Url = "http://xamarin.com/",
+                    Url = "http://blog.xamarin.com/",
                 },
                 VerticalOptions = LayoutOptions.FillAndExpand
             };
 
             // Accomodate iPhone status bar.
-            this.Padding = new Thickness(10, Device.OnPlatform(20, 0, 0), 10, 0);
+            this.Padding = new Thickness(10, Device.OnPlatform(20, 0, 0), 10, 5);
 
             // Build the page.
             this.Content = new StackLayout
