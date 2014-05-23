@@ -7,6 +7,9 @@ namespace ScaleAndRotate
     {
         public RotationDemoPage()
         {
+            this.Title = "Rotation";
+
+            // Label to be transformed.
             Label label = new Label
             {
                 Text = "ROTATION",
@@ -33,7 +36,8 @@ namespace ScaleAndRotate
             // Set Bindings.
             rotationSliderValue.BindingContext = rotationSlider;
             rotationSliderValue.SetBinding(Label.TextProperty,
-                new Binding("Value", BindingMode.OneWay, null, null, "Rotation = {0:F0}"));
+                new Binding("Value", BindingMode.OneWay, 
+                            null, null, "Rotation = {0:F0}\u00B0"));
 
             rotationSlider.BindingContext = label;
             rotationSlider.SetBinding(Slider.ValueProperty,
@@ -59,7 +63,8 @@ namespace ScaleAndRotate
             // Set bindings.
             anchorxStepperValue.BindingContext = anchorxStepper;
             anchorxStepperValue.SetBinding(Label.TextProperty,
-                new Binding("Value", BindingMode.OneWay, null, null, "AnchorX = {0:F1}"));
+                new Binding("Value", BindingMode.OneWay, 
+                            null, null, "AnchorX = {0:F1}"));
 
             anchorxStepper.BindingContext = label;
             anchorxStepper.SetBinding(Stepper.ValueProperty,
@@ -85,13 +90,14 @@ namespace ScaleAndRotate
             // Set bindings.
             anchoryStepperValue.BindingContext = anchoryStepper;
             anchoryStepperValue.SetBinding(Label.TextProperty,
-                new Binding("Value", BindingMode.OneWay, null, null, "AnchorY = {0:F1}"));
+                new Binding("Value", BindingMode.OneWay, 
+                            null, null, "AnchorY = {0:F1}"));
 
             anchoryStepper.BindingContext = label;
             anchoryStepper.SetBinding(Stepper.ValueProperty,
                 new Binding("AnchorY", BindingMode.TwoWay));
 
-            // Assemble the page
+            // Assemble the page.
             this.Content = new StackLayout
             {
                 Children =
@@ -123,7 +129,6 @@ namespace ScaleAndRotate
                     }
                 }
             };
-
         }
     }
 }
