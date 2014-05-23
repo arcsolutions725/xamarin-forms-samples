@@ -2,7 +2,7 @@
 using Xamarin.Forms.Platform.Android;
 using Xamarin.Forms;
 using MobileCRM.Shared.CustomViews;
-using MobileCRM.Android;
+using MobileCRMAndroid;
 using Android.Widget;
 using Android.Graphics.Drawables.Shapes;
 using Android.Graphics.Drawables;
@@ -17,7 +17,7 @@ using Android.App;
 
 [assembly: ExportCell (typeof (DarkTextCell), typeof (DarkTextCellRenderer))]
 
-namespace MobileCRM.Android
+namespace MobileCRMAndroid
 {
     public class DarkTextCellRenderer : TextCellRenderer
     {
@@ -29,19 +29,22 @@ namespace MobileCRM.Android
 
             var div = new ShapeDrawable();
             div.SetIntrinsicHeight(1);
-            div.Paint.Set(new Paint { Color = Color.FromHex("AAAAAA").ToAndroid() });
+            div.Paint.Set(new Paint { Color = Color.FromHex("00FFFFFF").ToAndroid() });
 
             if (parent is ListView) {
                 ((ListView)parent).Divider = div;
                 ((ListView)parent).DividerHeight = 1;
             }
+
+
             var label = (TextView)((LinearLayout)cell.GetChildAt(1)).GetChildAt(0);
-            label.SetTextColor(Color.FromHex("FFFFFF").ToAndroid());
+            label.SetTextColor(Color.FromHex("000000").ToAndroid());
             label.TextSize = Font.SystemFontOfSize(NamedSize.Large).ToScaledPixel();
 
             var secondaryLabel = (TextView)((LinearLayout)cell.GetChildAt(1)).GetChildAt(1);
-            secondaryLabel.SetTextColor(Color.FromHex("AAAAAA").ToAndroid());
+            secondaryLabel.SetTextColor(Color.FromHex("738182").ToAndroid());
             secondaryLabel.TextSize = Font.SystemFontOfSize(NamedSize.Medium).ToScaledPixel();
+
 
             return cell;
         }
