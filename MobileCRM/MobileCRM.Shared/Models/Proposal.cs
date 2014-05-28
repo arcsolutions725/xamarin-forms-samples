@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Meetup.Shared
+namespace MobileCRM.Models
 {
     public class Proposal
     {

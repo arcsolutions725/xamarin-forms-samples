@@ -1,12 +1,12 @@
 ﻿using System;
+using MobileCRM.Shared.ViewModels;
 
-namespace Meetup.Shared
+namespace MobileCRM.Models
 {
-    public class Lead : Contact
+    public class Lead : Contact, ILead
     {
-        public Lead (IContact contact) : base (contact)
-        {
-        }
+        public Lead () : base () { }
+        public Lead (IContact contact) : base (contact) { }
     }
 }
 

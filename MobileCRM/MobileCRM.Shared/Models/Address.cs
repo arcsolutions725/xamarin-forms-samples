@@ -1,8 +1,8 @@
 using System;
 
-namespace Meetup.Shared
+namespace MobileCRM.Models
 {
-    public class Address
+    public class Address : ILocatable
 	{
         public string Street { get; set; }
         public string Unit { get; set; }
@@ -10,6 +10,13 @@ namespace Meetup.Shared
         public string PostalCode { get; set; }
         public string State { get; set; }
         public string Country { get; set; }
+
+        #region ILocatable implementation
+
+        public double Latitude { get; set; }
+        public double Longitude { get; set; }
+
+        #endregion
 	}
 }
 
