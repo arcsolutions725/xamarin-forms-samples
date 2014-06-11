@@ -1,34 +1,23 @@
-﻿using MobileCRM.Models;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using Xamarin.Forms;
-using System.Reflection;
-using System.Linq;
-using MobileCRM.Shared.CustomViews;
+﻿using System;
 using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using MobileCRM.Models;
+using MobileCRM.Services;
+using Xamarin.Forms;
+using Xamarin.Forms.Maps;
+using MobileCRM.Helpers;
 
 namespace MobileCRM.Shared.Pages
 {
-    public class DetailPage<T> : ContentPage where T: class, new()
+    public class DetailPage<T> : ContentPage where T: class, IContact, new()
     {
-        static string ConvertToString (object obj)
-        {
-            if (obj is string) return (string)obj;
-            var list = obj as IEnumerable;
-            if (list != null)
-                return string.Join (" ", list.Cast<object>().Count() > 0 ? list.Cast<object>() : new object[] { String.Empty });
-            if (obj is Address)
-                return ((Address)obj).ToString();
-            return Convert.ToString(obj);
-        }
-
         public DetailPage(T bindingContext)
         {
             BindingContext = bindingContext;
             // Use reflection to turn our object
             // into a property bag.
-            var detailList = new ListView();
             var items = BindingContext.GetType()
                 .GetProperties(BindingFlags.Instance | BindingFlags.Public)
                 .Where(pi =>{
@@ -38,23 +27,70 @@ namespace MobileCRM.Shared.Pages
                     if (value is IEnumerable)
                         return ((IEnumerable)value).Cast<object>().Any ();
                     return true;
-                })
-                .Select(pi => new KeyValuePair<string, object>(pi.Name, ConvertToString(pi.GetValue(BindingContext))))
-                .ToList();
-            detailList.ItemsSource = items;
-            // Then bind our template to the key value pairs.
-#if __ANDROID__
-            var cell = new DataTemplate(typeof(ListTextCell));
-#else
-            var cell = new DataTemplate(typeof(TextCell));
-#endif
-            detailList.ItemTemplate = cell;
+                });                
 
-            detailList.ItemTemplate.SetBinding(TextCell.TextProperty, "Value");
-            detailList.ItemTemplate.SetBinding(TextCell.DetailProperty, "Key");
+            // Create a TableView to properly visualize our record.
+            var detailTable = CreateTableForProperties(items);
 
-            Content = detailList;
+            Content = detailTable;
             Title = BindingContext.ToString();
+        }
+
+        protected async override void OnDisappearing ()
+        {
+            var confirmed = await DisplayAlert("Unsaved Changes", "Save changes?", "Save", "Discard");
+            if (confirmed)
+                base.OnDisappearing ();
+            else
+                Console.WriteLine("cancel changes!");
+        }
+
+        protected override void OnPropertyChanging (string propertyName = null)
+        {
+            Console.WriteLine(propertyName + " is changing");
+            base.OnPropertyChanging (propertyName);
+        }
+
+        protected override void OnPropertyChanged (string propertyName = null)
+        {
+            Console.WriteLine(propertyName + " is changed");
+            base.OnPropertyChanging (propertyName);
+        }
+
+        protected override void OnBindingContextChanged ()
+        {
+            base.OnBindingContextChanged ();
+            Console.WriteLine("BindingContext Changed");
+
+        }
+
+        TableView CreateTableForProperties (IEnumerable<PropertyInfo> items)
+        {
+            var table = new TableView {
+                HasUnevenRows = true,
+                Root = new TableRoot(BindingContext.ToString()),
+                VerticalOptions = LayoutOptions.FillAndExpand,
+            };
+
+            table.Root.Add(new TableSection {
+                items.Select(ToTableCell)
+            });
+
+            return table;
+        }
+
+        Cell ToTableCell(PropertyInfo pi)
+        {
+            var factory = DependencyService.Get<ViewCellFactory>();
+            var cell = factory.CellForProperty(pi, (IContact)BindingContext, this);
+
+            cell.BindingContextChanged  += (sender, e) =>
+                Console.WriteLine("cell.BindingContextChanged fired");
+
+            cell.PropertyChanging += (sender, e) => 
+                Console.WriteLine("cell." + e.PropertyName + " Changed");
+
+            return cell;
         }
     }
 }
