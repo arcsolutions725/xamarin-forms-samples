@@ -10,7 +10,7 @@ namespace TextSample
 		public EditorPage ()
 		{
 			InitializeComponent ();
-		}
+  		}
 	}
 }
 
