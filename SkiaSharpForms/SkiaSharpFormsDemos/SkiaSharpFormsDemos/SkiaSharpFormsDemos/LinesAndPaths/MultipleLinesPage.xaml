@@ -2,12 +2,13 @@
 <ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:skia="clr-namespace:SkiaSharp.Views.Forms;assembly=SkiaSharp.Views.Forms"
-             x:Class="SkiaSharpFormsDemos.MultipleLinesPage">
+             x:Class="SkiaSharpFormsDemos.MultipleLinesPage"
+             Title="Multiple Lines">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*" />
             <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="*" />
+            <!--<ColumnDefinition Width="*" />-->
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
@@ -45,7 +46,7 @@
             </Picker.SelectedIndex>
         </Picker>
 
-        <Picker x:Name="strokeJoinPicker"
+        <!--<Picker x:Name="strokeJoinPicker"
                 Title="Stroke Join"
                 Grid.Row="0"
                 Grid.Column="2"
@@ -58,12 +59,12 @@
             <Picker.SelectedIndex>
                 0
             </Picker.SelectedIndex>
-        </Picker>
+        </Picker>-->
 
         <skia:SKCanvasView x:Name="canvasView"
                            PaintSurface="OnCanvasViewPaintSurface"
                            Grid.Row="1"
                            Grid.Column="0"
-                           Grid.ColumnSpan="3" />
+                           Grid.ColumnSpan="2" />
     </Grid>
 </ContentPage>
