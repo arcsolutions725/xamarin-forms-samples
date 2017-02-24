@@ -34,10 +34,8 @@ namespace SkiaSharpFormsDemos.Curves
             {
                 TouchPoint touchPoint = new TouchPoint
                 {
-                    Color = new SKColor(0, 0, 0xFF, 0x80),
-                    Radius = 100,
-                    Center = new SKPoint(200 + 300 * (i % 2),
-                                         200 + 300 * i)
+                    Center = new SKPoint(100 + 200 * (i % 2),
+                                         100 + 200 * i)
                 };
                 touchPoints[i] = touchPoint;
             }
