@@ -11,20 +11,6 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <Grid.Resources>
-            <ResourceDictionary>
-                <Style TargetType="Label">
-                    <Setter Property="HorizontalTextAlignment" Value="Center" />
-                </Style>
-
-                <Style TargetType="Slider">
-                    <Setter Property="Margin" Value="20, 0" />
-                    <Setter Property="Minimum" Value="-360" />
-                    <Setter Property="Maximum" Value="360" />
-                </Style>
-            </ResourceDictionary>
-        </Grid.Resources>
-
         <Slider x:Name="rotateSlider"
                 Grid.Row="0"
                 Margin="20, 0"
@@ -34,7 +20,7 @@
 
         <Label Text="{Binding Source={x:Reference rotateSlider},
                               Path=Value,
-                              StringFormat='Rotating = {0:F}'}"
+                              StringFormat='Rotation = {0:F0}'}"
                Grid.Row="1"
                HorizontalTextAlignment="Center" />
         

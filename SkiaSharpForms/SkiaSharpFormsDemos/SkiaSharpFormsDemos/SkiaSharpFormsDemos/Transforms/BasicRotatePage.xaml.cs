@@ -12,10 +12,6 @@ namespace SkiaSharpFormsDemos.Transforms
         public BasicRotatePage()
         {
             InitializeComponent();
-
-
-            //        xScaleSlider.Value = 1;
-            //      yScaleSlider.Value = 1;
         }
 
         void sliderValueChanged(object sender, ValueChangedEventArgs args)
@@ -34,29 +30,16 @@ namespace SkiaSharpFormsDemos.Transforms
 
             canvas.Clear(SKColors.SkyBlue);
 
-            using (SKPaint strokePaint = new SKPaint
-            {
-                Style = SKPaintStyle.Stroke,
-                Color = SKColors.Red,
-                StrokeWidth = 3,
-                PathEffect = SKPathEffect.CreateDash(new float[] { 7, 7 }, 0)
-            })
             using (SKPaint textPaint = new SKPaint
             {
                 Style = SKPaintStyle.Fill,
                 Color = SKColors.Blue,
-                TextSize = 50
+                TextAlign = SKTextAlign.Center,
+                TextSize = 100
             })
             {
-                SKRect textBounds = new SKRect();
-                textPaint.MeasureText(Title, ref textBounds);
-                float margin = (info.Width - textBounds.Width) / 2;
-
                 canvas.RotateDegrees((float)rotateSlider.Value);
-
-                SKRect borderRect = SKRect.Create(new SKPoint(margin, margin), textBounds.Size);
-                canvas.DrawRoundRect(borderRect, 20, 20, strokePaint);
-                canvas.DrawText(Title, margin, -textBounds.Top + margin, textPaint);
+                canvas.DrawText(Title, info.Width / 2, info.Height / 2, textPaint);
             }
         }
     }
