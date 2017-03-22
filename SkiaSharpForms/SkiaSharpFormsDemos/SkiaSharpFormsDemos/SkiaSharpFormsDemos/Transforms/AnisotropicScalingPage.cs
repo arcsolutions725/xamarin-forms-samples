@@ -26,7 +26,7 @@ namespace SkiaSharpFormsDemos.Transforms
 
             canvas.Clear();
 
-            SKPath path = HendecagramPage.HendecagramPath;
+            SKPath path = HendecagramArrayPage.HendecagramPath;
             SKRect pathBounds = path.Bounds;
 
             using (SKPaint fillPaint = new SKPaint
